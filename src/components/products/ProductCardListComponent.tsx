@@ -18,6 +18,10 @@ export default function ProductCardListComponent() {
 
     fetchData();
   }, []);
+  // there are 3 dependencies of useEffect hook
+  // 1. empty dependencies
+  // 2. array dependencies [] : mount once but use forever
+  // 3. array list dependencies: [id], [uuid]
 
   return (
     <section className="container mx-auto grid grid-cols-1 gap-8 p-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">

@@ -1,4 +1,3 @@
-import { clsx } from "cn";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {

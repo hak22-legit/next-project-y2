@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@/lib/utils"; // កែពី "cn" មក "@/lib/utils"
 import { Price, PriceValue } from "@/components/products/price";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import {
@@ -10,25 +10,36 @@ import {
 } from "@/components/ui/card";
 import Image from "next/image";
 
-interface ProductResponse {
- images: string[],
- title: string,
- description: string,
- price: number
+
+export interface ProductResponse {
+  id: number;
+  images: string[];     
+  thumbnail: string;    
+  title: string;
+  description: string;
+  price: number;
 }
 
-const ProductCardComponent = ({images,title, description, price}:ProductResponse) => {
+interface ProductCardProps {
+  images: string;        
+  title: string;
+  description: string;
+  price: number;
+}
 
-const PLACEHOLDER = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSHQ2QS9U-YKh9fPiHsVWMcXMFKbZXlPQ_BpGCWYDTbjkaaakSgu-PZIJU&s=10"
-  const imageSrc = images || "/placeholder.png";
+const ProductCardComponent = ({
+  images,
+  title,
+  description,
+  price,
+}: ProductCardProps) => {
+  const PLACEHOLDER =
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSHQ2QS9U-YKh9fPiHsVWMcXMFKbZXlPQ_BpGCWYDTbjkaaakSgu-PZIJU&s=10";
+
+  const imageSrc = images || PLACEHOLDER;
 
   return (
-    <a
-      href={''}
-      className={cn(
-        "block max-w-md transition-opacity hover:opacity-80"
-      )}
-    >
+    <div className={cn("block max-w-md transition-opacity hover:opacity-80")}>
       <Card className="h-full overflow-hidden p-0">
         <CardHeader className="relative block p-0">
           <AspectRatio ratio={1.268115942} className="overflow-hidden">
@@ -42,25 +53,19 @@ const PLACEHOLDER = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSHQ2
           </AspectRatio>
         </CardHeader>
         <CardContent className="flex h-full flex-col gap-4 pb-6">
-          <CardTitle className="text-xl font-semibold">
-            {title}
-          </CardTitle>
-          <CardDescription className="font-medium text-muted-foreground">
+          <CardTitle className="text-xl font-semibold">{title}</CardTitle>
+          <CardDescription className="line-clamp-2 font-medium text-muted-foreground">
             {description}
           </CardDescription>
           <div className="mt-auto">
             <Price onSale={price != null} className="text-lg font-semibold">
-              <PriceValue
-                price={price}
-                currency={'USD'}
-                variant="regular"
-              />
-              <PriceValue price={price} currency={'USD'} variant="sale" />
+              <PriceValue price={price} currency={"USD"} variant="regular" />
+              <PriceValue price={price} currency={"USD"} variant="sale" />
             </Price>
           </div>
         </CardContent>
       </Card>
-    </a>
+    </div>
   );
 };
 
