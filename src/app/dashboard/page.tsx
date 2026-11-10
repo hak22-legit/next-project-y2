@@ -1,11 +1,9 @@
 
 
-
-export default function DashboardPage() {
-    return (
-       <main>
-        <h1>Dashboard Overview</h1>
-        <p>សូមស្វាគមន៍មកកាន់ Dashboard របស់អ្នក!</p>
-       </main>
-    );
+export default function page() {
+  return (
+    <h1>
+        Dashboard Page
+    </h1>
+  )
 }

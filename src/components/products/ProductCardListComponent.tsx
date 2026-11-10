@@ -9,9 +9,7 @@ export default function ProductCardListComponent() {
 
   useEffect(() => {
     async function fetchData() {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_DUMMY_BASE_URL}/products`
-      );
+      const response = await fetch(`/api/products`); // call api route
       const data = await response.json();
       setProducts(data.products);
     }

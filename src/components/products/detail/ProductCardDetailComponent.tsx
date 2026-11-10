@@ -1,6 +1,5 @@
 
 
-import { cn } from "cn";
 import { Price, PriceValue } from "@/components/products/price";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import {
@@ -14,9 +13,16 @@ import Image from "next/image";
 import { ProductResponse } from "../ProductCardComponent";
 
 
-const ProductCardDetailComponent = ({images,title, description, price}:ProductResponse) => {
-  const PLACEHOLDER = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSHQ2QS9U-YKh9fPiHsVWMcXMFKbZXlPQ_BpGCWYDTbjkaaakSgu-PZIJU&s=10"
-  const imageSrc = images && images.length > 0 && images[0] ? images[0] : PLACEHOLDER;
+const ProductCardDetailComponent = ({
+  images,
+  title,
+  description,
+  price,
+}: Pick<ProductResponse, "images" | "title" | "description" | "price">) => {
+  const PLACEHOLDER =
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSHQ2QS9U-YKh9fPiHsVWMcXMFKbZXlPQ_BpGCWYDTbjkaaakSgu-PZIJU&s=10";
+  const imageSrc =
+    images && images.length > 0 && images[0] ? images[0] : PLACEHOLDER;
 
   return (
       <Card className="container grid grid-cols-1 gap-8 p-4 lg:grid-cols-2 mx-auto">

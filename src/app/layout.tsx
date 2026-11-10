@@ -4,6 +4,7 @@ import "./globals.css";
 import { NavbarComponent } from "@/components/layout/navbar/NavbarComponent";
 import { Suspense } from "react";
 
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -25,15 +26,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-     
       <body className="min-h-full flex flex-col">
-
-        <NavbarComponent/>
-        {children}
-        <h1 className="bg-red-500">Footer</h1>
-
-        </body>
-         
+       {/* call navbar component */}
+       <Suspense fallback={<h1 className="text-9xl text-center">Loading...</h1>}>
+       <NavbarComponent/>
+        {children} 
+        {/* <footer className="bg-blue-500">Footer</footer> */}
+       </Suspense>
+        
+      </body>
     </html>
   );
 }
