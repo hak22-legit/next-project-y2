@@ -8,12 +8,20 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "cdn.dummyjson.com"
-      }, 
+        hostname: "cdn.dummyjson.com",
+      },
       {
         protocol: "https",
-        hostname: "cdn.shadcnlocks.com"
-      }
+        hostname: "cdn.shadcnlocks.com",
+      },
+      {
+        protocol: "https",
+        hostname: "i.pinimg.com",
+      },
+      {
+        protocol: "https",
+        hostname: "encrypted-tbn0.gstatic.com",
+      },
     ],
   },
   turbopack: {
