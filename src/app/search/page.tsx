@@ -6,7 +6,9 @@ import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigat
 
 export default function SearchPage() {
     // usePathname - catch route segement
+
     // after APP_URL (http://localhost:3000)
+    
     // eg. http://localhost:3000/products , which pathname? pathName = products
 
 

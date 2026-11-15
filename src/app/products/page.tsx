@@ -14,8 +14,6 @@ export default function ProductPage() {
 const productList = getAllProducts();
 
   return (
-    <Suspense fallback={<h1 className="text-5xl text-center font-semibold text-primary animate-pulse">Loading ...</h1>}>
-      <ProductCardListUseHookComponent product={productList}/>
-    </Suspense>
+    <ProductCardListComponent/>
   );
 }

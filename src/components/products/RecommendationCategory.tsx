@@ -1,10 +1,42 @@
+import { useEffect, useState } from "react"
+import { ProductCardComponent, ProductResponse } from "./ProductCardComponent"
+import { title } from "process";
 
 
-export default function RecommendationCategory({category}
+type CategoryType = {
+  category: string
+}
+
+export default async function RecommendationCategories({category}
     :CategoryType ) {
-  return (
-    <div>
 
+      // api route
+      const [products, setProducts] = useState<ProductResponse[]>([]);
+      useEffect(()=> {
+        async function fetchRecommendationCateory() {
+          const response = await fetch(`${process.env.NEXT_PUBLIC_DUMMY_BASE_URL}/products/category/${category}`);
+          const products = await response.json();
+          setProducts(products);
+        }
+
+        // calling function 
+        fetchRecommendationCateory();
+      })
+
+  return ( 
+    <div>
+      {
+
+        products.map((pro)=> (
+          <ProductCardComponent
+          images={pro.images}
+          title={pro.title}
+          description={pro.description}
+          price={pro.price}
+        />
+        ))
+
+      }
     </div>
   )
 }

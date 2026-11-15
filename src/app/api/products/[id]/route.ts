@@ -5,11 +5,11 @@ export async function GET(
 {
     params,
 }:{
-    params: Promise<{proId:string}>
+    params: Promise<{id:string}>
 }) {
-    const {proId} = await params;
+    const {id} = await params;
 
-const response = await fetch(`${process.env.DUMMY_BASE_URL}/products/${proId}`);
+const response = await fetch(`${process.env.DUMMY_BASE_URL}/products/${id}`);
 
 const product = await response.json();
 

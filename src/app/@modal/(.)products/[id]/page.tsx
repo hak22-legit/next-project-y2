@@ -12,9 +12,7 @@ export default async function ModalProduct({
    params: Promise<{id: number}>
 }) {
   const {id} = await params;
-
   return (
-  
      <Dialog
      open
      >

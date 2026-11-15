@@ -11,6 +11,7 @@ export default function ProductCardListUseHookComponent({
 }) {
   const products = use(product);
 
+
   return (
     <section className="container mx-auto grid grid-cols-1 gap-8 p-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {products.map((item) => (

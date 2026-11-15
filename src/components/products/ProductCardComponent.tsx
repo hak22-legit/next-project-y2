@@ -22,7 +22,7 @@ export interface ProductResponse {
 }
 
 interface ProductCardProps {
-  images: string;        
+  images: string[];        
   title: string;
   description: string;
   price: number;
@@ -37,7 +37,7 @@ const ProductCardComponent = ({
   const PLACEHOLDER =
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSHQ2QS9U-YKh9fPiHsVWMcXMFKbZXlPQ_BpGCWYDTbjkaaakSgu-PZIJU&s=10";
 
-  const imageSrc = images || PLACEHOLDER;
+  const imageSrc = images?.[0] ?? PLACEHOLDER;
 
   return (
     <div className={cn("block max-w-md transition-opacity hover:opacity-80")}>

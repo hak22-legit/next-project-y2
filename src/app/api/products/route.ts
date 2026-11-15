@@ -1,14 +1,33 @@
-import { ArrowUpWideNarrow } from "lucide-react";
-import { NextRequest, NextResponse } from "next/server";
-
+import { NextResponse } from "next/server";
 
 export async function GET() {
+  try {
+    const baseUrl = process.env.DUMMY_BASE_URL;
 
-const response = await fetch(`${process.env.DUMMY_BASE_URL}/products`);
+    if (!baseUrl) {
+      console.error("DUMMY_BASE_URL is not configured");
+      return NextResponse.json(
+        { error: "Product service is not configured" },
+        { status: 500 },
+      );
+    }
 
-const product = await response.json();
+    const response = await fetch(`${baseUrl}/products`);
 
-return NextResponse.json(product);
+    if (!response.ok) {
+      console.error(`Product service returned ${response.status}`);
+      return NextResponse.json(
+        { error: "Failed to fetch products" },
+        { status: 502 },
+      );
+    }
 
-
+    return NextResponse.json(await response.json());
+  } catch (error) {
+    console.error("Failed to fetch products:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch products" },
+      { status: 502 },
+    );
+  }
 }
