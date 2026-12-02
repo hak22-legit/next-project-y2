@@ -12,7 +12,6 @@ type ProductIdType = {
 
 export default function ProductDetailUseSWRComponent({proId}:ProductIdType) {
 
-  console.log(`===> ProductId in detail: `, proId)
  
   const { data, error, isLoading } = 
   useSWR(`/api/products/${proId}`, fetcher)

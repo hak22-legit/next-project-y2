@@ -37,7 +37,9 @@ export default function RootLayout(
       lang="en"
       className={`${googleSans.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body 
+      suppressHydrationWarning
+      className="min-h-full flex flex-col">
 
        <Suspense fallback={<h1 className="text-9xl text-center">Loading...</h1>}>
        <NavbarComponent/>
